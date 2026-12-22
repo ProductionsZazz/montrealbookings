@@ -42,6 +42,7 @@ p{margin-bottom:1rem}
 .lang-toggle.sep{color:#444}
 .nav-toggle{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
 .hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#16213e 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:var(--hero-image);background-position:center;background-size:cover;background-repeat:no-repeat;opacity:.2}
 .hero::after{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(212,168,83,.08) 0%,transparent 70%);border-radius:50%}
 .hero-content{position:relative;z-index:1;max-width:700px}
 .hero-subtitle{font-size:1.2rem;color:#bbb;margin:1.5rem 0;font-weight:300}
@@ -133,13 +134,13 @@ p{margin-bottom:1rem}
 <section class="section section-alt" id="artists">
 <div class="container">
 <div class="text-center mb-3"><h2>Artists Who Move Montreal</h2><p class="text-muted">Each profile includes a demo, technical requirements and fee range.</p></div>
-<div class="grid-4">
+<div class="grid-4" data-artist-grid>
 <div class="card"><img src="artistes/alatenighttrio.jpg" alt="A Late Night Trio"><h3>A Late Night Trio</h3><p class="text-muted">Pop rock · Trio</p><a href="artistes/A_Late_Night_Trio_EN.html">View Profile →</a></div>
 <div class="card"><img src="artistes/backspin.jpg" alt="Backspin"><h3>Backspin</h3><p class="text-muted">Party band · Quintet</p><a href="artistes/Backspin_EN.html">View Profile →</a></div>
 <div class="card"><img src="artistes/cobalt.jpg" alt="Cobalt"><h3>Cobalt</h3><p class="text-muted">Rock blues · Jam band</p><a href="artistes/Cobalt_EN.html">View Profile →</a></div>
 <div class="card"><img src="artistes/richardplourdetrio.jpg" alt="Richard Plourde Trio"><h3>Richard Plourde Trio</h3><p class="text-muted">Rock · Blues · Funk</p><a href="artistes/Richard_Plourde_Trio_EN.html">View Profile →</a></div>
 </div>
-<div class="text-center" style="margin-top:2rem"><a href="#contact" class="btn btn-secondary">Browse Full Catalogue</a></div>
+<div class="text-center" style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap"><a href="#contact" class="btn btn-secondary">Browse Full Catalogue</a><a href="representation-en.html" class="btn btn-primary">Artist Representation</a></div>
 </div>
 </section>
 
@@ -159,7 +160,7 @@ p{margin-bottom:1rem}
 <div class="container">
 <div class="text-center mb-3"><h2>Trusted by Venues and Artists</h2></div>
 <div class="grid-3">
-<div class="testimonial">"MontrealBookings found us a singer-songwriter in 48 hours for our holiday party. The guy brought the house down. Already booked for February."<div class="testimonial-author">— Phillipe, manager at Restaurant Veau-de-Ville</div></div>
+<div class="testimonial">"MontrealBookings found us a singer-songwriter in 48 hours for our holiday party. The guy brought the house down. Already booked for February."<div class="testimonial-author">— Robert, manager at McTavish pub restaurant</div></div>
 <div class="testimonial">"Finally, an agency that responds fast and knows real artists. No more Friday night surprises."<div class="testimonial-author">— Cindy , event organizer</div></div>
 <div class="testimonial">"As an artist, I finally have someone who negotiates for me and finds me steady work. I focus on my music."<div class="testimonial-author">— Richard, represented musician</div></div>
 </div>
@@ -218,7 +219,55 @@ p{margin-bottom:1rem}
 </div>
 </footer>
 
+<script src="hero-images.js"></script>
+<script src="artistes.js"></script>
 <script>
+var hero=document.querySelector('.hero');
+var heroImages=window.MONTREALBOOKINGS_HERO_IMAGES || [];
+if(hero && heroImages.length){
+var heroIndex=0;
+function setHeroImage(){
+hero.style.setProperty('--hero-image',"url('"+heroImages[heroIndex]+"')");
+heroIndex=(heroIndex+1)%heroImages.length;
+}
+setHeroImage();
+setInterval(setHeroImage,10000);
+}
+var artistGrid=document.querySelector('[data-artist-grid]');
+var manifest=window.MONTREALBOOKINGS_ARTISTS;
+if(artistGrid && manifest){
+var artists=manifest.en || [];
+if(artists.length){
+for(var i=artists.length-1;i>0;i--){
+var j=Math.floor(Math.random()*(i+1));
+var temp=artists[i];
+artists[i]=artists[j];
+artists[j]=temp;
+}
+artists=artists.slice(0,4);
+artistGrid.textContent='';
+artists.forEach(function(artist){
+var card=document.createElement('div');
+var image=document.createElement('img');
+var heading=document.createElement('h3');
+var category=document.createElement('p');
+var link=document.createElement('a');
+card.className='card';
+image.src=artist.image;
+image.alt=artist.name;
+heading.textContent=artist.name;
+category.className='text-muted';
+category.textContent=artist.category;
+link.href=artist.profile;
+link.textContent='View Profile →';
+card.appendChild(image);
+card.appendChild(heading);
+card.appendChild(category);
+card.appendChild(link);
+artistGrid.appendChild(card);
+});
+}
+}
 document.querySelectorAll('.nav-links a').forEach(function(link){link.addEventListener('click',function(){document.getElementById('nav').classList.remove('active')})});
 document.querySelectorAll('a[href^="#"]').forEach(function(anchor){anchor.addEventListener('click',function(e){e.preventDefault();var target=document.querySelector(this.getAttribute('href'));if(target)target.scrollIntoView({behavior:'smooth'})})});
 </script>
