@@ -55,6 +55,12 @@
       "image": "artistes/richardplourdetrio.jpg",
       "profile": "artistes/Richard_Plourde_Trio_EN.html",
       "category": "Rock - Blues - Funk · Trio"
+    },
+    {
+      "name": "Stereotypes",
+      "image": "artistes/Stereotypes.jpg",
+      "profile": "artistes/Stereotypes_EN.html",
+      "category": "MUSIC_GENRE · FORMAT (solo / duo / band)"
     }
   ]
 }
