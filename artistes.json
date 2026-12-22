@@ -28,7 +28,7 @@
       "name": "Stereotypes",
       "image": "artistes/Stereotypes.jpg",
       "profile": "artistes/Stereotypes.html",
-      "category": "GENRE_MUSICAL · FORMAT (solo / duo / groupe)"
+      "category": "Acoustique, Pop · Duo)"
     }
   ],
   "en": [
@@ -60,7 +60,7 @@
       "name": "Stereotypes",
       "image": "artistes/Stereotypes.jpg",
       "profile": "artistes/Stereotypes_EN.html",
-      "category": "MUSIC_GENRE · FORMAT (solo / duo / band)"
+      "category": "Acoustic, Pop · Duo"
     }
   ]
 }
