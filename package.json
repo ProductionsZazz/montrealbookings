@@ -1,0 +1,7 @@
+{
+  "name": "montrealbookings-website",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/generate-artists.js"
+  }
+}

@@ -1,0 +1,76 @@
+const fs = require('fs');
+const path = require('path');
+
+const rootDir = path.resolve(__dirname, '..');
+const artistsDir = path.join(rootDir, 'artistes');
+const outputFile = path.join(rootDir, 'artistes.json');
+
+function decodeHtml(value) {
+  const entities = {
+    amp: '&',
+    nbsp: ' ',
+    quot: '"',
+    apos: "'",
+    middot: '·',
+    ndash: '–',
+    mdash: '—'
+  };
+
+  return value.replace(/&(#x[\da-f]+|#\d+|amp|nbsp|quot|apos|middot|ndash|mdash);/gi, function(match, entity) {
+    if (entity[0] === '#') {
+      const hex = entity[1].toLowerCase() === 'x';
+      return String.fromCodePoint(parseInt(entity.slice(hex ? 2 : 1), hex ? 16 : 10));
+    }
+    return entities[entity.toLowerCase()] || match;
+  });
+}
+
+function textFromHtml(value) {
+  return decodeHtml(value.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+}
+
+function readArtist(fileName) {
+  const filePath = path.join(artistsDir, fileName);
+  const html = fs.readFileSync(filePath, 'utf8');
+  const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const image = html.match(/<img[^>]*\bsrc=["']([^"']+)["'][^>]*>/i);
+
+  if (!heading || !image) {
+    throw new Error(`${fileName} doit contenir un <h1> et une image <img src="...jpg">.`);
+  }
+
+  const imageFile = image[1].split(/[?#]/)[0];
+  const imagePath = path.resolve(artistsDir, imageFile);
+  if (!imagePath.startsWith(artistsDir + path.sep) || !fs.existsSync(imagePath)) {
+    throw new Error(`${fileName} référence une image introuvable : ${imageFile}`);
+  }
+
+  const tags = [];
+  const tagPattern = /<span[^>]*class=["'][^"']*\btag\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/gi;
+  let tagMatch;
+  while ((tagMatch = tagPattern.exec(html)) !== null && tags.length < 2) {
+    tags.push(textFromHtml(tagMatch[1]));
+  }
+
+  return {
+    name: textFromHtml(heading[1]),
+    image: path.posix.join('artistes', path.basename(imageFile)),
+    profile: path.posix.join('artistes', fileName),
+    category: tags.join(' · ')
+  };
+}
+
+const manifest = { fr: [], en: [] };
+const htmlFiles = fs.readdirSync(artistsDir)
+  .filter(function(fileName) {
+    return fileName.toLowerCase().endsWith('.html') && fileName.toLowerCase() !== 'gabarit.html';
+  })
+  .sort();
+
+for (const fileName of htmlFiles) {
+  const language = fileName.toLowerCase().endsWith('_en.html') ? 'en' : 'fr';
+  manifest[language].push(readArtist(fileName));
+}
+
+fs.writeFileSync(outputFile, JSON.stringify(manifest, null, 2) + '\n');
+console.log(`Manifeste généré : ${manifest.fr.length} artiste(s) français, ${manifest.en.length} anglais.`);

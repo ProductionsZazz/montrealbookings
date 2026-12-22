@@ -1,0 +1,54 @@
+{
+  "fr": [
+    {
+      "name": "A Late Night Trio",
+      "image": "artistes/alatenighttrio.jpg",
+      "profile": "artistes/A_Late_Night_Trio.html",
+      "category": "Pop rock · Trio"
+    },
+    {
+      "name": "Backspin",
+      "image": "artistes/backspin.jpg",
+      "profile": "artistes/Backspin.html",
+      "category": "Party band · Quintet · 5 musiciens"
+    },
+    {
+      "name": "Cobalt",
+      "image": "artistes/cobalt.jpg",
+      "profile": "artistes/Cobalt.html",
+      "category": "Rock blues · Jam band · Quintet · 5 musiciens"
+    },
+    {
+      "name": "Richard Plourde Trio",
+      "image": "artistes/richardplourdetrio.jpg",
+      "profile": "artistes/Richard_Plourde_Trio.html",
+      "category": "Rock · Blues · Funk · Trio"
+    }
+  ],
+  "en": [
+    {
+      "name": "A Late Night Trio",
+      "image": "artistes/alatenighttrio.jpg",
+      "profile": "artistes/A_Late_Night_Trio_EN.html",
+      "category": "Pop rock · Trio"
+    },
+    {
+      "name": "Backspin",
+      "image": "artistes/backspin.jpg",
+      "profile": "artistes/Backspin_EN.html",
+      "category": "Party band · Quintet"
+    },
+    {
+      "name": "Cobalt",
+      "image": "artistes/cobalt.jpg",
+      "profile": "artistes/Cobalt_EN.html",
+      "category": "Rock blues. Jam band · Quintet"
+    },
+    {
+      "name": "Richard Plourde Trio",
+      "image": "artistes/richardplourdetrio.jpg",
+      "profile": "artistes/Richard_Plourde_Trio_EN.html",
+      "category": "Rock - Blues - Funk · Trio"
+    }
+  ]
+}
