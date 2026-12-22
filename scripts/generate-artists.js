@@ -4,6 +4,7 @@ const path = require('path');
 const rootDir = path.resolve(__dirname, '..');
 const artistsDir = path.join(rootDir, 'artistes');
 const outputFile = path.join(rootDir, 'artistes.json');
+const outputScript = path.join(rootDir, 'artistes.js');
 
 function decodeHtml(value) {
   const entities = {
@@ -72,5 +73,11 @@ for (const fileName of htmlFiles) {
   manifest[language].push(readArtist(fileName));
 }
 
-fs.writeFileSync(outputFile, JSON.stringify(manifest, null, 2) + '\n');
+const json = JSON.stringify(manifest, null, 2);
+const javascript = JSON.stringify(manifest).replace(/[<>&\u2028\u2029]/g, function(character) {
+  return '\\u' + character.charCodeAt(0).toString(16).padStart(4, '0');
+});
+
+fs.writeFileSync(outputFile, json + '\n');
+fs.writeFileSync(outputScript, 'window.MONTREALBOOKINGS_ARTISTS=' + javascript + ';\n');
 console.log(`Manifeste généré : ${manifest.fr.length} artiste(s) français, ${manifest.en.length} anglais.`);

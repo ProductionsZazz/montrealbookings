@@ -43,9 +43,9 @@ La commande `npm run build` exécute [scripts/generate-artists.js](../scripts/ge
 3. extrait l'image depuis `<img src="...">`;
 4. extrait les deux premiers éléments `<span class="tag">`;
 5. vérifie que l'image existe;
-6. génère le fichier [artistes.json](../artistes.json) à la racine du site.
+6. génère les fichiers [artistes.json](../artistes.json) et [artistes.js](../artistes.js) à la racine du site.
 
-Les pages `index.html` et `index-en.html` chargent ensuite ce manifeste. Elles mélangent les artistes aléatoirement et n'affichent que les quatre premiers.
+Les pages `index.html` et `index-en.html` chargent ensuite `artistes.js`. Elles mélangent les artistes aléatoirement et n'affichent que les quatre premiers. Le fichier JavaScript permet aussi au mécanisme de fonctionner lorsque les pages sont ouvertes directement depuis le disque.
 
 Netlify exécute automatiquement `npm run build` grâce à [netlify.toml](../netlify.toml), puis publie le site.
 
