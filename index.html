@@ -42,6 +42,7 @@ p{margin-bottom:1rem}
 .lang-toggle.sep{color:#444}
 .nav-toggle{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
 .hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#16213e 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:var(--hero-image);background-position:center;background-size:cover;background-repeat:no-repeat;opacity:.2}
 .hero::after{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(212,168,83,.08) 0%,transparent 70%);border-radius:50%}
 .hero-content{position:relative;z-index:1;max-width:700px}
 .hero-subtitle{font-size:1.2rem;color:#bbb;margin:1.5rem 0;font-weight:300}
@@ -218,8 +219,20 @@ p{margin-bottom:1rem}
 </div>
 </footer>
 
+<script src="hero-images.js"></script>
 <script src="artistes.js"></script>
 <script>
+var hero=document.querySelector('.hero');
+var heroImages=window.MONTREALBOOKINGS_HERO_IMAGES || [];
+if(hero && heroImages.length){
+var heroIndex=0;
+function setHeroImage(){
+hero.style.setProperty('--hero-image',"url('"+heroImages[heroIndex]+"')");
+heroIndex=(heroIndex+1)%heroImages.length;
+}
+setHeroImage();
+setInterval(setHeroImage,10000);
+}
 var artistGrid=document.querySelector('[data-artist-grid]');
 var manifest=window.MONTREALBOOKINGS_ARTISTS;
 if(artistGrid && manifest){

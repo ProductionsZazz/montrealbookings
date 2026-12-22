@@ -3,8 +3,10 @@ const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..');
 const artistsDir = path.join(rootDir, 'artistes');
+const imagesDir = path.join(rootDir, 'images');
 const outputFile = path.join(rootDir, 'artistes.json');
 const outputScript = path.join(rootDir, 'artistes.js');
+const heroOutputScript = path.join(rootDir, 'hero-images.js');
 
 function decodeHtml(value) {
   const entities = {
@@ -80,4 +82,22 @@ const javascript = JSON.stringify(manifest).replace(/[<>&\u2028\u2029]/g, functi
 
 fs.writeFileSync(outputFile, json + '\n');
 fs.writeFileSync(outputScript, 'window.MONTREALBOOKINGS_ARTISTS=' + javascript + ';\n');
+
+const imageExtensions = ['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'];
+const heroImages = fs.existsSync(imagesDir)
+  ? fs.readdirSync(imagesDir)
+    .filter(function(fileName) {
+      return imageExtensions.includes(path.extname(fileName).toLowerCase());
+    })
+    .sort()
+    .map(function(fileName) {
+      return path.posix.join('images', fileName);
+    })
+  : [];
+
+fs.writeFileSync(
+  heroOutputScript,
+  'window.MONTREALBOOKINGS_HERO_IMAGES=' + JSON.stringify(heroImages) + ';\n'
+);
 console.log(`Manifeste généré : ${manifest.fr.length} artiste(s) français, ${manifest.en.length} anglais.`);
+console.log(`Diaporama généré : ${heroImages.length} image(s).`);
