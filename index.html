@@ -29,8 +29,8 @@ p{margin-bottom:1rem}
 .btn-secondary{background:transparent;color:#d4a853;border:2px solid #d4a853}
 .nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,.95);backdrop-filter:blur(10px);border-bottom:1px solid #222;padding:1rem 0}
 .nav-inner{display:flex;justify-content:space-between;align-items:center}
-.nav-logo{font-size:1.3rem;font-weight:800;color:#fff}
-.nav-logo span{color:#d4a853}
+.nav-logo{display:inline-flex;align-items:center}
+.nav-logo img{display:block;width:220px;height:auto}
 .nav-right{display:flex;align-items:center;gap:1.5rem}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{color:#ccc;font-weight:500;font-size:.95rem}
@@ -68,13 +68,13 @@ p{margin-bottom:1rem}
 .footer h4{margin-bottom:1rem;font-size:.9rem;text-transform:uppercase;letter-spacing:1px;color:#d4a853}
 .footer a{display:block;color:#999;margin-bottom:.5rem;font-size:.9rem}
 .footer-bottom{border-top:1px solid #222;padding-top:1.5rem;text-align:center;font-size:.85rem;color:#666}
-@media(max-width:768px){.nav-links{display:none}.nav-toggle{display:block}.nav.active.nav-links{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#0a0a0a;padding:1.5rem;border-bottom:1px solid #222}.form-row{grid-template-columns:1fr}.hero-ctas{flex-direction:column}.section{padding:3rem 0}}
+@media(max-width:768px){.nav-logo img{width:160px}.nav-right{gap:.75rem}.nav-links{display:none}.nav-toggle{display:block}.nav.active.nav-links{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#0a0a0a;padding:1.5rem;border-bottom:1px solid #222}.form-row{grid-template-columns:1fr}.hero-ctas{flex-direction:column}.section{padding:3rem 0}}
 </style>
 </head>
 <body>
 <nav class="nav" id="nav">
 <div class="container nav-inner">
-<a href="#" class="nav-logo">Montreal<span>Bookings</span></a>
+<a href="#" class="nav-logo" aria-label="MontrealBookings.com"><img src="logo/MontrealBookings-Doré.png" alt="MontrealBookings.com"></a>
 <div class="nav-right">
 <ul class="nav-links">
 <li><a href="#services">Services</a></li>
