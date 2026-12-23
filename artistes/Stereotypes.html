@@ -8,6 +8,7 @@
 body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#e0e0e0;margin:0;line-height:1.6}
 header{background:#111;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
 header a{color:#d4a853;text-decoration:none;font-weight:600}
+.brand-logo img{display:block;width:220px;height:auto}
 .hero{display:flex;flex-wrap:wrap;gap:2rem;padding:3rem 2rem;max-width:1000px;margin:0 auto;align-items:center}
 .hero img{width:320px;height:320px;object-fit:cover;border-radius:8px}
 .hero h1{color:#d4a853;margin:0 0 0.5rem;font-size:2.2rem}
@@ -23,7 +24,7 @@ footer{background:#111;padding:2rem;text-align:center;color:#777;font-size:0.85r
 <body>
 
 <header>
-  <a href="/">MontrealBookings</a>
+  <a href="/" class="brand-logo" aria-label="MontrealBookings.com"><img src="../logo/MontrealBookings-Dore.png" alt="MontrealBookings.com"></a>
   <a href="/artistes.html">Nos artistes</a> <a href="Stereotypes_EN.html" style="color:#666;font-weight:400">EN</a>
 </header>
 
@@ -37,7 +38,7 @@ footer{background:#111;padding:2rem;text-align:center;color:#777;font-size:0.85r
       <span class="tag">Montréal-Rive Nord</span>
     </div>
     <p>Super Duo avec des succès classiques pour voix, guitare et piano</p>
-    <a class="btn" href="/index.html#contact?artiste=Stereotypes">Réserver cet artiste</a>
+    <a class="btn" href="../index.html#contact">Réserver cet artiste</a>
   </div>
 </div>
 
