@@ -36,16 +36,27 @@ function readArtist(fileName) {
   const filePath = path.join(artistsDir, fileName);
   const html = fs.readFileSync(filePath, 'utf8');
   const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-  const image = html.match(/<img[^>]*\bsrc=["']([^"']+)["'][^>]*>/i);
+  const imagePattern = /<img[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
+  let imageMatch;
+  let imageFile;
+  let imagePath;
 
-  if (!heading || !image) {
+  if (!heading) {
     throw new Error(`${fileName} doit contenir un <h1> et une image <img src="...jpg">.`);
   }
 
-  const imageFile = image[1].split(/[?#]/)[0];
-  const imagePath = path.resolve(artistsDir, imageFile);
-  if (!imagePath.startsWith(artistsDir + path.sep) || !fs.existsSync(imagePath)) {
-    throw new Error(`${fileName} référence une image introuvable : ${imageFile}`);
+  while ((imageMatch = imagePattern.exec(html)) !== null) {
+    const candidate = imageMatch[1].split(/[?#]/)[0];
+    const candidatePath = path.resolve(artistsDir, candidate);
+    if (candidatePath.startsWith(artistsDir + path.sep) && fs.existsSync(candidatePath)) {
+      imageFile = candidate;
+      imagePath = candidatePath;
+      break;
+    }
+  }
+
+  if (!imageFile) {
+    throw new Error(`${fileName} doit contenir une image d'artiste dans le dossier artistes.`);
   }
 
   const tags = [];
